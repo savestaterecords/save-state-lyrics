@@ -22,5 +22,6 @@ export function getReleaseOrdinal(release: Release): number {
         .sort((a, b) => a.releaseDate - b.releaseDate)
 
     const index = sameType.findIndex((entry) => entry.slug === release.slug)
-    return index === -1 ? 1 : index + 1
+    const base = artist.zeroIndexedTypes?.includes(release.type) ? 0 : 1
+    return index === -1 ? base : index + base
 }

@@ -15,7 +15,7 @@ const elegy: Release = {
     title: "Elegy",
     artist: "XROSZ",
     artistSlug: "xrosz",
-    type: "demo",
+    type: "ep",
     releaseDate: 250414,
     tracklist: parseTrackList(titlesSource),
     credits: `

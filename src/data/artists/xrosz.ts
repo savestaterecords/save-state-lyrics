@@ -7,6 +7,7 @@ import bloodlust from "../releases/XROSZ/bloodlust.ts";
 const xrosz: Artist = {
     slug: "xrosz",
     name: "XROSZ",
+    zeroIndexedTypes: ["ep"],
     releases: [deliveranceDemo, elegy, yesterday, bloodlust],
 }
 

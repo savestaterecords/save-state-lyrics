@@ -7,6 +7,7 @@ import { pickText } from "../../utils/pickText.tsx"
 import { formatReleaseDate } from "../../utils/formatReleaseDate.ts"
 import { buildUpcomingStatusLine } from "../../utils/buildUpcomingStatusLine.ts"
 import { resolveUpcoming } from "../../utils/resolveUpcoming.ts"
+import { getNextUpcomingRelease } from "../../utils/resolveRelease.ts"
 import { getDallasReleaseDateKey } from "../../utils/getDallasReleaseDateKey.ts"
 import upcoming from "../../data/upcoming.ts"
 
@@ -14,11 +15,17 @@ export default function UpcomingModule() {
     const { showTranslation } = useTranslation()
 
     const resolvedUpcomingRaw = upcoming ? resolveUpcoming(upcoming) : null
-    const resolvedUpcoming = resolvedUpcomingRaw
+    const manualUpcoming = resolvedUpcomingRaw
         && resolvedUpcomingRaw.releaseDate !== undefined
         && getDallasReleaseDateKey() >= resolvedUpcomingRaw.releaseDate
         ? null
         : resolvedUpcomingRaw
+
+    const nextRelease = manualUpcoming ? undefined : getNextUpcomingRelease()
+    const resolvedUpcoming = manualUpcoming
+        ?? (nextRelease
+            ? resolveUpcoming({ artistSlug: nextRelease.artistSlug, releaseSlug: nextRelease.slug })
+            : null)
     const upcomingArtist = resolvedUpcoming ? getArtistBySlug(resolvedUpcoming.artistSlug) : undefined
     const upcomingArtistLabel = upcomingArtist
         ? pickText(upcomingArtist.name, showTranslation)

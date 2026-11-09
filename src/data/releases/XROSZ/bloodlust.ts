@@ -9,7 +9,6 @@ const titlesSource = `
 `
 
 const bloodlust: Release = {
-    private: true,
     slug: "bloodlust",
     title: "Bloodlust",
     artist: "XROSZ",
@@ -36,9 +35,10 @@ const bloodlust: Release = {
     mix: Miles Tag @dirunewssss
     master: Kyle Cramer @kairuofficial
     
-    Direction, photos, & video: Nav @Navalabs
-    Story and character feature: Elise
-    Location: No Revival @No_reviva1
+    Narrative direction & starring: Elise @elise._.asher
+    Performance direction, videography, and photography: Nav @navalabs
+    Supporting case: DeAire
+    Location courtesy of Sergio of @No_reviva1
     Logo Design: @jrocknroll_
     `
 }

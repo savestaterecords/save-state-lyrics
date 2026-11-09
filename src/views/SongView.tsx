@@ -16,8 +16,9 @@ type SongViewProps = {
     full?: string
 }
 
-function formatPeople(people: CreditPeople): string {
-    return Array.isArray(people) ? people.join(", ") : people
+function formatPeople(people: CreditPeople, showTranslation: boolean): string {
+    const list = Array.isArray(people) ? people : [people]
+    return list.map((person) => pickText(person, showTranslation)).join(", ")
 }
 
 export default function SongView({ lyric, release, thumb, full }: SongViewProps) {
@@ -239,7 +240,7 @@ export default function SongView({ lyric, release, thumb, full }: SongViewProps)
                                         {part.label}:
                                     </span>{" "}
                                     <span className="song-composition-value">
-                                        {formatPeople(part.value)}
+                                        {formatPeople(part.value, showTranslation)}
                                     </span>
                                     {index < compositionParts.length - 1 && (
                                         <span className="song-composition-separator"> ・ </span>

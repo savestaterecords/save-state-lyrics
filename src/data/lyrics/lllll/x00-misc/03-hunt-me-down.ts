@@ -5,9 +5,8 @@ const huntMeDown: Lyric = {
 
     head: {
         title: "Hunt Me Down",
-        PV: "",
+        PV: "youtu.be/B9vYwfUz2pE",
         releaseDate: 260929,
-        private: true,
         composition: {
             lyrics: "Alyssa",
             music: "Alyssa & Rain"

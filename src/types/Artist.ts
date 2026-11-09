@@ -11,4 +11,5 @@ export type Artist = {
     name: TranslatableText
     releases: Release[]
     theme?: ArtistTheme
+    zeroIndexedTypes?: Release["type"][]
 }

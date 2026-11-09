@@ -1,11 +1,11 @@
 import type { Lyric } from "../../../../types/Lyric.ts"
 
 const bloodlust: Lyric = {
-    slug: "judgement",
+    slug: "bloodlust",
 
     head: {
-        title: "Judgement",
-        PV: "",
+        title: "Bloodlust",
+        PV: "youtu.be/NsXbZAnJs4I",
         composition: {
             music: "Zen",
             lyrics: "Zen, Grex"
@@ -23,9 +23,13 @@ const bloodlust: Lyric = {
                 it's not her fault
                 constricting, she lacerates
                 
-                her victims unaware
-                she has you - wicked she hunts
-                has you in her sights - villainous ones
+                her victims unaware she feeds
+                stalking in the night
+                she haunts, she has you
+                has you in her sights
+                
+                wicked she hunts
+                villainous ones
                 she longs for blood
                 
                 and as it was judgement day
