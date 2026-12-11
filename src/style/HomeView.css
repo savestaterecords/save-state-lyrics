@@ -821,3 +821,38 @@
         aspect-ratio: 220 / 124;
     }
 }
+/* Light mode: the release banner, its tracklist drawer and the release art frame were drawn
+   as dark glass, which on the light page turned into grey boxes with faint text. */
+@media (prefers-color-scheme: light) {
+    .home-demo-upcoming {
+        background: hsl(0 0% 100% / 0.6);
+        border-color: hsl(0 0% 0% / 0.08);
+    }
+
+    .home-demo-upcoming-art {
+        background: linear-gradient(135deg, hsl(0 0% 90%), hsl(0 0% 80%));
+        border-color: hsl(0 0% 0% / 0.1);
+    }
+
+    .home-demo-upcoming-art span {
+        color: hsl(0 0% 45%);
+    }
+
+    .home-demo-upcoming-art-button:focus-visible {
+        outline-color: hsl(0 0% 0% / 0.35);
+    }
+
+    .home-demo-tracklist-drawer {
+        background: hsl(0 0% 100% / 0.75);
+        box-shadow: 0 18px 40px hsl(0 0% 0% / 0.1);
+    }
+
+    .home-demo-square {
+        background: linear-gradient(160deg, hsl(0 0% 0% / 0.05), hsl(0 0% 0% / 0.02));
+        border-color: hsl(0 0% 0% / 0.1);
+    }
+
+    .home-demo-artist-tile {
+        background: hsl(0 0% 0% / 0.04);
+    }
+}

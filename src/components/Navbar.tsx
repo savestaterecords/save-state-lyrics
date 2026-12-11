@@ -13,49 +13,9 @@ export default function Navbar() {
     const currentArtistSlug = pathParts[0] ?? null
     const { showTranslation } = useTranslation()
 
-    // Simple click-outside/Escape-to-close dropdown — no history/modal
-    // wiring needed here since it's a lightweight menu, not a full-screen
-    // overlay (compare UpcomingModule's art modal, which does need that).
-    // Structured to match .home-demo-tracklist-drawer as closely as
-    // possible (plain in-DOM child, not portaled) — that drawer's glass
-    // effect is the one that's actually confirmed working.
-    const [artistsOpen, setArtistsOpen] = useState(false)
-    const dropdownRef = useRef<HTMLDivElement | null>(null)
-
     const [searchOpen, setSearchOpen] = useState(false)
     const searchRef = useRef<HTMLFormElement | null>(null)
     const searchInputRef = useRef<HTMLInputElement | null>(null)
-
-    // Closes the dropdown on route change (i.e. after picking an artist).
-    // Reset happens during render (React's recommended pattern for "adjust
-    // state when a value changes") rather than in an effect — calling
-    // setState synchronously inside an effect body triggers an avoidable
-    // extra render pass; this way it's just one.
-    const [prevPathname, setPrevPathname] = useState(location.pathname)
-    if (location.pathname !== prevPathname) {
-        setPrevPathname(location.pathname)
-        setArtistsOpen(false)
-    }
-
-    useEffect(() => {
-        if (!artistsOpen) return
-
-        const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setArtistsOpen(false)
-            }
-        }
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setArtistsOpen(false)
-        }
-
-        document.addEventListener("mousedown", handleClickOutside)
-        document.addEventListener("keydown", handleKeyDown)
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside)
-            document.removeEventListener("keydown", handleKeyDown)
-        }
-    }, [artistsOpen])
 
     useEffect(() => {
         if (!searchOpen) return
@@ -99,41 +59,22 @@ export default function Navbar() {
                     />
                 </Link>
 
-                <div className="navbar-artists" ref={dropdownRef}>
-                    <button
-                        type="button"
-                        className={`navbar-artists-trigger${artistsOpen ? " is-open" : ""}`}
-                        aria-haspopup="true"
-                        aria-expanded={artistsOpen}
-                        onClick={() => setArtistsOpen((open) => !open)}
-                    >
-                        Artists
-                        <span className="navbar-artists-caret" aria-hidden="true" />
-                    </button>
+                <nav className="navbar-artists" aria-label="Artists">
+                    {artists.map((artist) => {
+                        const isCurrent = artist.slug === currentArtistSlug
 
-                    <div
-                        className={`navbar-artists-menu${artistsOpen ? " is-open" : ""}`}
-                    >
-                        <div className="navbar-artists-menu-clip">
-                            <div className="navbar-artists-menu-inner">
-                                {artists.map((artist) => {
-                                    const isCurrent = artist.slug === currentArtistSlug
-
-                                    return (
-                                        <Link
-                                            key={artist.slug}
-                                            to={`/${artist.slug}/`}
-                                            className={`navbar-artists-menu-item${isCurrent ? " is-current" : ""}`}
-                                            aria-current={isCurrent ? "page" : undefined}
-                                        >
-                                            {pickText(artist.name, showTranslation)}
-                                        </Link>
-                                    )
-                                })}
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                        return (
+                            <Link
+                                key={artist.slug}
+                                to={`/${artist.slug}/`}
+                                className={`navbar-artist${isCurrent ? " is-current" : ""}`}
+                                aria-current={isCurrent ? "page" : undefined}
+                            >
+                                {pickText(artist.name, showTranslation)}
+                            </Link>
+                        )
+                    })}
+                </nav>
 
                 <form
                     ref={searchRef}

@@ -361,7 +361,7 @@
 @media (prefers-color-scheme: light) {
     .feature,
     .song-lyric-text.feature {
-        color: hsl(var(--theme-h), calc(var(--theme-s) * 0.7), 40%);
+        color: hsl(var(--theme-h), calc(var(--theme-s) * 0.7), 30%);
     }
 }
 
