@@ -114,6 +114,8 @@
 
 .artist-release-link {
     font-family: var(--font-serif);
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 1.25rem;
     font-weight: 400;
     letter-spacing: -0.01em;

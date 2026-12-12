@@ -103,8 +103,10 @@
 
 .release-title {
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 2rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.01em;
 }
@@ -119,6 +121,8 @@
 
 .release-artist-link {
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     color: var(--subtle);
     text-decoration: none;
     font-size: 1.25em;
@@ -223,8 +227,10 @@
 
 .release-track-title {
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.25;
     letter-spacing: 0.01em;
 }
@@ -248,8 +254,10 @@
 
 .release-lyric-title {
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 1.25rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.15;
     letter-spacing: -0.01em;
     margin-bottom: 0.25rem;

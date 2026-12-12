@@ -11,7 +11,9 @@
 
 .about-title {
     font-family: var(--font-serif), serif !important;
-    font-weight: 300 !important;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
+    font-weight: 400 !important;
     font-size: 1.75rem !important;
     line-height: 1.05;
     letter-spacing: -0.01em;
@@ -48,7 +50,9 @@
 
 .about-artist-name {
     font-family: var(--font-serif), serif !important;
-    font-weight: 300 !important;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
+    font-weight: 400 !important;
     font-size: 1.15rem !important;
     letter-spacing: -0.01em;
     margin: 0;

@@ -104,6 +104,8 @@
 .song-subtitle {
     color: var(--subtle);
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.2;
@@ -148,8 +150,10 @@
 
 .song-title {
     font-family: var(--font-serif), serif;
+    /* condensed, so Cyrillic and Greek (Noto Serif Display) match Instrument Serif */
+    font-stretch: 75%;
     font-size: 2rem;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.01em;
     color: hsl(var(--theme-titles-h), 48%, 86%);
