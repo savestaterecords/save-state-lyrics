@@ -2,12 +2,12 @@ import type { Release } from "../../../types/Release.ts"
 import { parseTrackList } from "../../../utils/parseTrackList.ts"
 
 const titlesSource = `
--睡眠- \\suimin
-Elegy
-Datura
-Silent Screams
-Damage
-Rot Away
+a
+b
+c
+d
+e
+f
 `
 
 const untitled: Release = {
