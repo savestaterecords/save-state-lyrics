@@ -36,12 +36,12 @@ const untitled: Release = {
     Logo Design: @jrocknroll_
     `,
     theme: {
-        Hue: 0,
-        strength: "100%",
-        falloffHue: 0,
-        falloffStrength: "0%",
-        toWhite: "0%",
-        titlesHue: 0
+        Hue: 220,
+        strength: "10%",
+        falloffHue: 200,
+        falloffStrength: "6%",
+        toWhite: "2%",
+        titlesHue: 210,
     }
 }
 
