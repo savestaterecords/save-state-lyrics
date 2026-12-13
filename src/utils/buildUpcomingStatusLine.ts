@@ -6,7 +6,7 @@ import { formatReleaseDate } from "./formatReleaseDate.ts"
 export function buildUpcomingStatusLine(
     upcoming: ResolvedUpcoming,
     showTranslation: boolean,
-): string {
+): { head: string, details: string } {
     const artist = getArtistBySlug(upcoming.artistSlug)
     const artistLabel = artist
         ? pickText(artist.name, showTranslation)
@@ -14,9 +14,9 @@ export function buildUpcomingStatusLine(
 
     const titleLabel = pickText(upcoming.title, showTranslation)
 
-    const segments = [titleLabel]
-    if (upcoming.releaseDate) segments.push(formatReleaseDate(upcoming.releaseDate))
-    if (upcoming.note) segments.push(upcoming.note)
+    const details: string[] = []
+    if (upcoming.releaseDate) details.push(formatReleaseDate(upcoming.releaseDate))
+    if (upcoming.note) details.push(upcoming.note)
 
-    return `${artistLabel} ~ ${segments.join(" - ")}`
+    return { head: `${artistLabel} ~ ${titleLabel}`, details: details.join(" - ") }
 }

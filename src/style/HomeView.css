@@ -240,12 +240,25 @@
 }
 
 .home-demo-upcoming-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
     text-align: left;
     margin: 0;
 
     font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-    font-size: 0.85rem;
     letter-spacing: 0.01em;
+}
+
+.home-demo-upcoming-head {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.home-demo-upcoming-details {
+    margin: 0;
+    font-size: 0.8rem;
     color: var(--subtle);
 }
 

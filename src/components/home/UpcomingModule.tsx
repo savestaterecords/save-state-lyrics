@@ -80,6 +80,8 @@ export default function UpcomingModule() {
 
     if (!resolvedUpcoming) return null
 
+    const statusLine = buildUpcomingStatusLine(resolvedUpcoming, showTranslation)
+
     return (
         <>
             <section
@@ -122,11 +124,15 @@ export default function UpcomingModule() {
                 )}
 
                 <div className="home-demo-upcoming-main">
-                    <p className="home-demo-upcoming-status">
-                        <span className="home-demo-upcoming-tag">next release:</span>
-                        {" "}
-                        {buildUpcomingStatusLine(resolvedUpcoming, showTranslation)}
-                    </p>
+                    <div className="home-demo-upcoming-status">
+                        <p className="home-demo-upcoming-head">
+                            <span className="home-demo-upcoming-tag">next release:</span>
+                            {" "}
+                            {statusLine.head}
+                        </p>
+                        {/* holds its line even when empty, so the block keeps its height */}
+                        <p className="home-demo-upcoming-details">{statusLine.details || "\u00a0"}</p>
+                    </div>
                     <div className="home-demo-upcoming-stack">
                         <p className="home-demo-upcoming-stack-line home-demo-upcoming-stack-tag">
                             next release:
